@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+
+    <style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #111;
+    }
+      
+    .dock {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem;
+        align-items: flex-end;
+    }
+      
+    .icon-btn {
+        background-color: #272727;
+        color: rgba(255,255,255,0.6);
+        border-radius: 50%;
+        border: none;
+        width: 48px;
+        height: 48px;
+        transition: all 0.2s ease;
+        position: relative;
+        border: 0.375px solid rgba(255,255,255,0.1);
+        box-shadow: 0px 1.5px 1.5px 0px rgba(255, 255, 255, 0.17) inset, 0px 0px 0px 0.375px #000, 0px 0.75px 3px -3px #161414;
+        box-shadow: 0px 1.5px 1.5px 0px color(display-p3 1 1 1 / 0.17) inset, 0px 0px 0px 0.375px color(display-p3 0 0 0), 0px 0.75px 3px -3px color(display-p3 0.0843 0.0781 0.0781);
+        --bg-color: 39, 39, 39;
+        --text-color: 255, 255, 255;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .icon-btn-icon {
+        width: var(--icon-size, 24px);
+        height: var(--icon-size, 24px);
+        display: flex;
+    }
+
+    .icon-btn svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .tooltip {
+        position: absolute;
+        background: linear-gradient(180deg, #414141 0%, #272727 100%);
+        color: #f2f2f2;
+        padding: 12px 24px;
+        font-size: 1rem;
+        border-radius: 8px;
+        bottom: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%) translateY(20%);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.2s ease;
+        transition-delay: 150ms;
+        white-space: nowrap;
+    }
+
+    .icon-btn:hover .tooltip {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    </style>
+</head>
+<body>
+    
+    <div class="dock">
+        <button class="icon-btn">
+            <div class="tooltip">View</div>
+            <svg class="icon-btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M12 5c3.984 0 7.811 2.5 9.786 6.522l.214.436-.214.435c-1.975 4.022-5.802 6.52-9.786 6.52s-7.811-2.498-9.786-6.52L2 11.958l.214-.436C4.189 7.5 8.016 5 12 5m-4.638 6.957a4.638 4.638 0 1 1 9.276 0 4.638 4.638 0 0 1-9.276 0" clip-rule="evenodd"/>
+            </svg>
+        </button>
+        <button class="icon-btn">
+            <div class="tooltip">View</div>
+            <svg class="icon-btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M12 5c3.984 0 7.811 2.5 9.786 6.522l.214.436-.214.435c-1.975 4.022-5.802 6.52-9.786 6.52s-7.811-2.498-9.786-6.52L2 11.958l.214-.436C4.189 7.5 8.016 5 12 5m-4.638 6.957a4.638 4.638 0 1 1 9.276 0 4.638 4.638 0 0 1-9.276 0" clip-rule="evenodd"/>
+            </svg>
+        </button>
+        <button class="icon-btn">
+            <div class="tooltip">View</div>
+            <svg class="icon-btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M12 5c3.984 0 7.811 2.5 9.786 6.522l.214.436-.214.435c-1.975 4.022-5.802 6.52-9.786 6.52s-7.811-2.498-9.786-6.52L2 11.958l.214-.436C4.189 7.5 8.016 5 12 5m-4.638 6.957a4.638 4.638 0 1 1 9.276 0 4.638 4.638 0 0 1-9.276 0" clip-rule="evenodd"/>
+            </svg>
+        </button>
+      
+    </div>
+
+<script>
+const dock = document.querySelector('.dock');
+const buttons = document.querySelectorAll('.icon-btn');
+
+// Constants for sizes
+const LARGE_SIZE = 128;
+const MID_SIZE = 64;
+const SMALL_SIZE = 48;
+const LARGE_ICON = 48;
+const SMALL_ICON = 24;
+
+// Constants for colors
+const ACTIVE_BG = [242, 242, 242];  // #f2f2f2
+const DEFAULT_BG = [39, 39, 39];    // #272727
+const ACTIVE_TEXT = [39, 39, 39];   // #272727
+const DEFAULT_TEXT = [255, 255, 255]; // white
+
+function interpolateColor(color1, color2, factor) {
+    return color1.map((channel, i) => 
+        Math.round(channel + (color2[i] - channel) * factor)
+    );
+}
+
+dock.addEventListener('mousemove', (e) => {
+    const dockRect = dock.getBoundingClientRect();
+    const mouseX = e.clientX - dockRect.left;
+
+    buttons.forEach((btn, index) => {
+        const btnRect = btn.getBoundingClientRect();
+        const btnCenter = btnRect.left - dockRect.left + btnRect.width / 2;
+        const distance = Math.abs(mouseX - btnCenter);
+        
+        // Calculate size and color interpolation factor
+        let size, iconSize, colorFactor;
+        
+        if (distance < 40) {
+            size = LARGE_SIZE;
+            iconSize = LARGE_ICON;
+            colorFactor = 1;
+        } else if (distance < 80) {
+            const t = (distance - 40) / 40;
+            size = LARGE_SIZE + (MID_SIZE - LARGE_SIZE) * t;
+            iconSize = LARGE_ICON + (SMALL_ICON - LARGE_ICON) * t;
+            colorFactor = 1 - t;
+        } else if (distance < 120) {
+            const t = (distance - 80) / 40;
+            size = MID_SIZE + (SMALL_SIZE - MID_SIZE) * t;
+            iconSize = SMALL_ICON;
+            colorFactor = 0;
+        } else {
+            size = SMALL_SIZE;
+            iconSize = SMALL_ICON;
+            colorFactor = 0;
+        }
+
+        // Update sizes
+        btn.style.width = `${size}px`;
+        btn.style.height = `${size}px`;
+        
+        // Update icon size
+        const icon = btn.querySelector('.icon-btn-icon');
+        icon.style.width = `${iconSize}px`;
+        icon.style.height = `${iconSize}px`;
+
+        // Update colors
+        const bgColor = interpolateColor(DEFAULT_BG, ACTIVE_BG, colorFactor);
+        const textColor = interpolateColor(DEFAULT_TEXT, ACTIVE_TEXT, colorFactor);
+        
+        btn.style.backgroundColor = `rgb(${bgColor.join(',')})`;
+        btn.style.color = `rgb(${textColor.join(',')})`;
+    });
+});
+
+dock.addEventListener('mouseleave', () => {
+    buttons.forEach(btn => {
+        btn.style.width = `${SMALL_SIZE}px`;
+        btn.style.height = `${SMALL_SIZE}px`;
+        
+        const icon = btn.querySelector('.icon-btn-icon');
+        icon.style.width = `${SMALL_ICON}px`;
+        icon.style.height = `${SMALL_ICON}px`;
+        
+        btn.style.backgroundColor = `rgb(${DEFAULT_BG.join(',')})`;
+        btn.style.color = `rgb(${DEFAULT_TEXT.join(',')},0.6)`;
+    });
+});
+
+// Initialize icons to correct size on page load
+document.addEventListener('DOMContentLoaded', () => {
+    buttons.forEach(btn => {
+        const icon = btn.querySelector('.icon-btn-icon');
+        icon.style.width = `${SMALL_ICON}px`;
+        icon.style.height = `${SMALL_ICON}px`;
+    });
+});
+</script>
+
+</body>
+</html>
